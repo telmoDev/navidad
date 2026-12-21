@@ -1,0 +1,197 @@
+<header class="hero">
+	<h1>¡Feliz Navidad!</h1>
+	<p class="scroll-hint" aria-hidden="true">
+		<span>Desliza</span>
+		<span class="arrow">↓</span>
+	</p>
+</header>
+
+<main class="letter" id="mensaje">
+	<p class="lead">
+		La Navidad siempre nos invita a mirar atrás y recordar todo lo que hemos vivido: los momentos que nos
+		hicieron sonreír, los retos que nos hicieron más fuertes, las personas que llegaron, las que tomaron
+		otros caminos y aquellos recuerdos que, aunque ya forman parte del pasado, siempre tendrán un lugar
+		especial.
+	</p>
+
+	<figure class="stage" data-stage="luces">
+		<figcaption>Decorar el árbol: expectativa vs. realidad.</figcaption>
+	</figure>
+
+	<p>
+		No todos los años son fáciles, y no todos los momentos salen como esperamos, pero cada experiencia deja
+		algo que merece ser valorado. Hoy es tiempo de agradecer por lo vivido, abrazar a quienes tenemos cerca y
+		sonreír por todas las oportunidades que todavía están por llegar.
+	</p>
+
+	<figure class="stage" data-stage="regalos">
+		<figcaption>Un solo viaje con todos los regalos. Era eso o caminar dos veces.</figcaption>
+	</figure>
+
+	<p>
+		Que esta Navidad nos recuerde que, incluso después de los días difíciles, siempre hay motivos para volver
+		a sonreír, compartir y tener esperanza.
+	</p>
+
+	<figure class="stage" data-stage="nieve">
+		<figcaption>Mi gemelo de nieve. Mismos lentes, mejor puntería.</figcaption>
+	</figure>
+
+	<p>
+		Les deseo de corazón mucha paz, salud, amor y alegría. Que nunca falten razones para celebrar, personas
+		con quienes compartir y sueños por los cuales seguir adelante.
+	</p>
+
+	<figure class="stage" data-stage="chocolate">
+		<figcaption>Modo chocolate caliente: activado.</figcaption>
+	</figure>
+
+	<p class="closing">¡Feliz Navidad para todos y sus <span class="nowrap">familias! ❤️🎁</span></p>
+
+	<figure class="stage stage-last" data-stage="baile">
+		<figcaption>Celebrando que llegaste hasta el final.</figcaption>
+	</figure>
+</main>
+
+<style>
+	.hero {
+		position: relative;
+		height: 100svh;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-end;
+		padding-bottom: clamp(1.5rem, 5vh, 3.5rem);
+		text-align: center;
+		pointer-events: none;
+	}
+
+	h1 {
+		margin: 0;
+		font-family: var(--serif);
+		font-weight: 300;
+		font-size: clamp(2.8rem, 8vw, 5.2rem);
+		line-height: 1;
+		letter-spacing: -0.01em;
+		text-shadow: 0 2px 30px rgba(5, 11, 24, 0.9);
+		animation: rise 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+	}
+
+	.scroll-hint {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.2rem;
+		margin: 1.6rem 0 0;
+		font-size: 0.72rem;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+		animation: rise 1.6s ease 1.6s both;
+	}
+
+	.arrow {
+		font-size: 1rem;
+		letter-spacing: 0;
+		color: var(--gold);
+		animation: bob 2.2s ease-in-out infinite;
+	}
+
+	.letter {
+		position: relative;
+		max-width: 34rem;
+		margin: 0 auto;
+		padding: 16vh 1.25rem 8vh;
+	}
+
+	.letter p {
+		margin: 0;
+		font-family: var(--serif);
+		font-weight: 300;
+		font-size: clamp(1.12rem, 2.4vw, 1.3rem);
+		line-height: 1.7;
+		color: var(--ink-soft);
+		text-wrap: pretty;
+		text-shadow: 0 1px 18px rgba(5, 11, 24, 0.95);
+	}
+
+	.lead::first-letter {
+		float: left;
+		margin: 0.08em 0.12em 0 0;
+		font-size: 3.4em;
+		line-height: 0.8;
+		color: var(--gold);
+	}
+
+	.stage {
+		position: relative;
+		/* Break out of the text column so the 3D scene has room. */
+		width: min(100vw, 48rem);
+		left: 50%;
+		transform: translateX(-50%);
+		height: clamp(20rem, 62svh, 34rem);
+		margin: 2.5rem 0;
+		pointer-events: none;
+	}
+
+	.stage figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0.2rem;
+		padding: 0 1.25rem;
+		text-align: center;
+		font-family: var(--serif);
+		font-style: italic;
+		font-size: 0.98rem;
+		color: var(--gold);
+		text-shadow: 0 1px 14px rgba(5, 11, 24, 0.95);
+	}
+
+	.letter .closing {
+		margin-top: 1rem;
+		font-style: italic;
+		font-weight: 500;
+		font-size: clamp(1.45rem, 3.6vw, 1.9rem);
+		line-height: 1.35;
+		text-align: center;
+		color: var(--gold);
+	}
+
+	.stage-last {
+		margin-top: 1rem;
+	}
+
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(1.5rem);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes bob {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(0.35rem);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		h1,
+		.scroll-hint,
+		.arrow {
+			animation: none;
+		}
+	}
+</style>
